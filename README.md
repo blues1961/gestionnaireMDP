@@ -14,12 +14,15 @@ Le projet implemente aujourd'hui une voute chiffree cote client pour les secrets
 
 La documentation structurante de reference est :
 
-- `README_DEV.md` pour le workflow developpeur ;
-- `INVARIANTS.md` pour les conventions globales et les ecarts connus ;
-- `docs/specification.md` pour la vue d'ensemble fonctionnelle et technique ;
-- `docs/api.md` pour les endpoints backend reels ;
-- `docs/threat-model.md` pour le modele de menace du chiffrement et du stockage local ;
-- `CODEX_START.md` et `AGENTS.md` pour le travail assiste par IA.
+- [index de la documentation technique](docs/README.md) pour parcourir les guides ;
+- [workflow developpeur](README_DEV.md) ;
+- [invariants](INVARIANTS.md) pour les conventions globales et les ecarts connus ;
+- [specification](docs/specification.md) pour la vue d'ensemble fonctionnelle et technique ;
+- [API](docs/api.md) pour les endpoints backend reels ;
+- [modele de menace](docs/threat-model.md) pour le chiffrement et le stockage local ;
+- [CODEX_START.md](CODEX_START.md) et [AGENTS.md](AGENTS.md) pour le travail assiste par IA.
+
+Pour l'exploitation, utiliser le [guide de deploiement courant](docs/deployment.md). Le [guide pas a pas historique](docs/Guide%20de%20deploiement.md) est conserve comme annexe et ne remplace pas les cibles Make de reference.
 
 ## Demarrage rapide
 

@@ -31,13 +31,20 @@ Ils ne doivent pas contredire les fichiers racine ci-dessus.
 - secrets reels uniquement dans `.env.local`
 - enveloppe chiffrée privée associée au compte ; paire déchiffrée uniquement en mémoire, migration explicite des anciennes copies
 
-## Fichiers annexes utiles
+## Guides courants
 
-- `create-env.md` : workflow `.env.template` -> `.env.dev` / `.env.prod`
-- `threat-model.md` : hypothese de confiance, actifs proteges et limites reelles du chiffrement
-- `Guide de deploiement.md` : procedure de deploiement et de mise a jour
-- `BOOTSTRAP_PULL_SECRET_PUBLIC.md` : bootstrap public sans secrets
-- `auth-separation-all-apps.txt` : note operative sur la separation des comptes Django
+- [Déploiement](deployment.md) : guide courant fondé sur les cibles Make de référence.
+- [Création des environnements](create-env.md) : workflow `.env.template` vers `.env.dev` / `.env.prod`.
+- [Modèle de menace](threat-model.md) : hypothèse de confiance, actifs protégés et limites réelles du chiffrement.
+- [Bootstrap public](BOOTSTRAP_PULL_SECRET_PUBLIC.md) : bootstrap sans secrets.
+
+## Historique
+
+- [Guide pas à pas de déploiement](Guide%20de%20deploiement.md) : procédure historique conservée comme annexe ; certaines commandes sont des exemples et les cibles Make restent la référence.
+
+## Autres annexes
+
+- `auth-separation-all-apps.txt` : note opérative sur la séparation des comptes Django.
 
 ## Note de maintenance
 
