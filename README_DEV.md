@@ -114,11 +114,10 @@ make test-backend
 make test-frontend
 make update
 make backup
+make pull-prod-db
 make restore
 make createsuperuser
 make token-test
-make backup-db
-make restore-db
 ```
 
 Commandes additionnelles utiles :
@@ -129,6 +128,8 @@ make push-secret
 make pull-secret FORCE=1
 bash scripts/verifier-invariants.sh
 ```
+
+Le [guide de sauvegarde PostgreSQL](docs/sauvegarde-restauration.md) explique le stockage privé, le format et les vérifications avant restauration.
 
 ## Notes importantes
 

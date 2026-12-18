@@ -55,23 +55,11 @@ make migrate
 
 ## Retour arrière
 
-### Restauration de la base de données
+### Sauvegarde PostgreSQL et retour arrière
 
-`make restore` est l’alias standard de restauration de la base de données.
+La base applicative attendue est `mdp_pg_db`. Après autorisation de déploiement, créer et vérifier une sauvegarde de cette base avec `make backup` avant toute mise à jour sensible.
 
-```bash
-make restore
-```
-
-Un fichier précis peut être fourni avec `FILE=` :
-
-```bash
-make restore FILE=backup/mdp_db-<timestamp>.sql.gz
-```
-
-La cible `restore-db` accepte également la variable `BACKUP=` et prend le dernier fichier compatible lorsqu’aucun fichier n’est fourni.
-
-Formats détectés : `.sql.gz`, `.sql` et `.dump`.
+Le parcours `make pull-prod-db` puis `make restore` vise uniquement le développement. En cas d’incident de production, ne pas exécuter `make restore` sur Linode : faire valider un plan de reprise spécifique, à partir d’une archive vérifiée. Voir le [guide de sauvegarde](sauvegarde-restauration.md).
 
 ### Restauration des secrets
 

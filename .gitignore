@@ -10,8 +10,7 @@ frontend/dist/
 backend/db.sqlite3
 
 # Backups & dumps (garder le dossier via .gitkeep)
-backup/*
-!backup/.gitkeep
+/backup
 *.sql
 *.sql.gz
 *.tar.gz

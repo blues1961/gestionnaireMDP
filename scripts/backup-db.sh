@@ -7,4 +7,8 @@ set -a
 source .env
 source .env.local
 set +a
+if [[ "${1:-}" == "--pull-prod-db" ]]; then
+    shift
+    exec python3 ./tools/postgres_backup.py pull "$@"
+fi
 exec python3 ./tools/postgres_backup.py backup "$@"
