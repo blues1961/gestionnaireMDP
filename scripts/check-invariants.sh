@@ -74,7 +74,7 @@ printf '%s\n' "$PROD_CONFIG" | grep -q "container_name: ${APP_SLUG}_backend_prod
 printf '%s\n' "$PROD_CONFIG" | grep -q "container_name: ${APP_SLUG}_frontend_prod" || fail "Le conteneur prod frontend doit suivre ${APP_SLUG}_frontend_prod"
 printf '%s\n' "$PROD_CONFIG" | grep -q "name: ${APP_SLUG}_appnet" || fail "Le réseau appnet prod doit suivre ${APP_SLUG}_appnet"
 printf '%s\n' "$PROD_CONFIG" | grep -q "name: ${APP_SLUG}_prod_pgdata" || fail "Le volume prod pgdata doit suivre ${APP_SLUG}_prod_pgdata"
-if rg -n 'container_name:\s*mdp_|name:\s*mdp_prod_pgdata|traefik\.http\.(routers|services|middlewares)\.mdp-' docker-compose.prod.yml >/dev/null; then
+if grep -En 'container_name:[[:space:]]*mdp_|name:[[:space:]]*mdp_prod_pgdata|traefik\.http\.(routers|services|middlewares)\.mdp-' docker-compose.prod.yml >/dev/null; then
   fail "docker-compose.prod.yml ne doit plus figer des noms ou labels mdp_*"
 fi
 

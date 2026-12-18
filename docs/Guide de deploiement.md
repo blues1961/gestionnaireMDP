@@ -1,5 +1,7 @@
 # Guide pas à pas : pull & déploiement en **production**
 
+> **Archive historique.** Ce document décrit un ancien déploiement et ne constitue plus une procédure à exécuter. Pour le flux actuel, consulter [Déploiement](deployment.md) et [Sauvegarde et restauration](sauvegarde-restauration.md). En particulier, ne plus utiliser les exemples manuels de dump dans `backups/`.
+
 Ce guide standardise le processus pour mettre à jour l’application de gestion de mots de passe sur un serveur **Ubuntu** (Docker Compose + Traefik). Il s’appuie sur `.env.prod`, `docker-compose.prod.yml` et publie automatiquement l’application derrière Traefik (terminaison TLS + routage `/api → backend`).
 
 > Hypothèses (modifiez si besoin) :
