@@ -48,7 +48,7 @@ check: ## Vérifie les invariants du projet
 update: ## Exécute la séquence standard de mise à jour
 	./scripts/update.sh
 
-backup: ## Alias standard vers backup-db
+backup: ## Crée une sauvegarde PostgreSQL SQL gzip au format standard
 	./scripts/backup-db.sh
 
 restore: ## Alias standard vers restore-db

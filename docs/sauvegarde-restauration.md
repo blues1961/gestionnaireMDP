@@ -18,6 +18,9 @@ Une sauvegarde doit être datée, créée sans erreur, de taille plausible et ac
 
 ## Garde-fous des commandes Make
 
+`make backup` produit une archive `backup/mdp_db-YYYYMMDD_HHMMSS.sql.gz` de la base canonique `mdp_pg_db`. La commande vérifie le conteneur de l’environnement actif, l’intégrité gzip et la présence du début et de la fin du dump; un fichier de même nom n’est pas écrasé. Le dossier de production doit être privé (mode 700); en développement, `backup` doit pointer vers le stockage local privé `~/.local/state/postgres-backup/mdp`. Les anciennes archives restent intactes. Les cibles historiques ci-dessous ne sont pas modifiées par ce correctif.
+
+
 `make pull-prod-backup` exige `.env -> .env.dev` localement et vérifie que le lien distant `.env` pointe vers `.env.prod`, crée un dump dans un sous-dossier distant unique `backup/pull-*`, puis copie précisément ce fichier (pas le dernier fichier trouvé). Les copies ont des permissions `600` et leur intégrité gzip est vérifiée ; gzip compresse, mais ne chiffre pas la sauvegarde complète.
 
 `make restore-db BACKUP=backup/<fichier.sql.gz>` vérifie le fichier non vide, son extension et l’intégrité gzip (ou le catalogue `pg_restore` pour `.dump`) avant de supprimer le schéma. `psql` utilise `ON_ERROR_STOP=1` et ignore `.psqlrc` ; `pg_restore` utilise `--exit-on-error`. Une erreur arrête la commande, mais la restauration n’est pas atomique : le schéma peut être partiellement restauré. Toujours sauvegarder la base cible, arrêter les écritures et préciser `BACKUP` plutôt que compter sur la sélection automatique. Appliquer ensuite volontairement `make migrate`.

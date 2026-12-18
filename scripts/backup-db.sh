@@ -1,63 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-
-# 1) Charger l'env actif via le symlink .env (invariant) + secrets .env.local
-if [[ ! -f "$ROOT_DIR/.env" ]]; then
-  echo "[ERR] .env (symlink) introuvable à la racine: $ROOT_DIR/.env" >&2
-  exit 2
-fi
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+./scripts/check-invariants.sh >/dev/null
+unset APP_ENV APP_SLUG POSTGRES_USER POSTGRES_DB COMPOSE_PROJECT_NAME COMPOSE_FILE
 set -a
-# shellcheck source=/dev/null
-. "$ROOT_DIR/.env"
+source .env
+source .env.local
 set +a
-
-: "${APP_ENV:?APP_ENV manquant dans .env (ex: dev|prod)}"
-APP_SLUG="${APP_SLUG:-mdp}"
-APP_SLUG_UP="${APP_SLUG^^}"
-
-# Secrets locaux
-if [[ -f "$ROOT_DIR/.env.local" ]]; then
-  set -a
-  # shellcheck source=/dev/null
-  . "$ROOT_DIR/.env.local"
-  set +a
-fi
-
-# 2) Vérifs invariants DB
-: "${POSTGRES_DB:?POSTGRES_DB manquant}"
-: "${POSTGRES_USER:?POSTGRES_USER manquant}"
-: "${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant dans .env.local}"
-
-DB_CONT="${APP_SLUG}_db_${APP_ENV}"
-
-# 3) Sanity check conteneur
-if ! docker ps --format '{{.Names}}' | grep -qx "$DB_CONT"; then
-  echo "[ERR] Conteneur '$DB_CONT' introuvable ou arrêté."
-  echo "      Démarre-le puis relance. Ex.:"
-  echo "      docker compose -f docker-compose.${APP_ENV}.yml --env-file .env up -d db"
-  exit 3
-fi
-
-# 4) Préparer le chemin de sortie conforme: <repo>/backup/<app_slug>_db-YYYYMMDD-HHMMSS.sql.gz
-STAMP="$(date +%Y%m%d-%H%M%S)"
-OUT_DIR="$ROOT_DIR/backup"
-mkdir -p "$OUT_DIR"
-FILE="$OUT_DIR/${APP_SLUG}_db-${STAMP}.sql.gz"
-
-echo "[*] ENV=${APP_ENV}  CONTAINER=${DB_CONT}  ${APP_SLUG_UP}_DB=${POSTGRES_DB}  USER=${POSTGRES_USER}"
-echo "[*] Dump -> ${FILE}"
-
-# 5) pg_dump dans le conteneur (format SQL) + compression gzip côté hôte
-docker exec -e PGPASSWORD="$POSTGRES_PASSWORD" "$DB_CONT" \
-  pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
-  | gzip > "$FILE"
-
-# 6) Validation du fichier
-if [[ ! -s "$FILE" ]]; then
-  echo "[ERR] Fichier de dump vide ou introuvable: $FILE" >&2
-  exit 4
-fi
-
-echo "[OK] ${FILE}"
+exec python3 ./tools/postgres_backup.py backup "$@"
