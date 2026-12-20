@@ -31,7 +31,7 @@ Une connexion est requise pour utiliser les fonctions protégées de l’applica
 - Créer des secrets applicatifs
 - Exportation de clé
 - Guide des catégories
-- Générateur de mots de passe
+- Générateur de mots de passe ou de PIN numérique
 - Gérer un coffre local chiffré côté client
 - Importation de clé
 - Modifier des catégories
@@ -42,6 +42,10 @@ Une connexion est requise pour utiliser les fonctions protégées de l’applica
 - Supprimer des entrées de mots de passe
 - Supprimer des secrets applicatifs
 - Vérification de clé
+
+### Générer un PIN numérique
+
+Dans le générateur d'une entrée, choisir **PIN numérique** pour obtenir de 4 à 32 chiffres (8 par défaut). Le résultat remplit le champ **Mot de passe**, où **Copier** conserve les éventuels zéros initiaux. Cliquer de nouveau sur **Générer** produit un autre tirage sans enregistrer l'entrée. L'enregistrement, si souhaité, reste une action distincte et utilise le chiffrement habituel du coffre. Le mode **Mot de passe** reste le mode initial.
 
 ## Utilisation de l’application
 

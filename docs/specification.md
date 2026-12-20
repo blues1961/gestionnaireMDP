@@ -31,6 +31,12 @@ Fonctionnalites implementees dans le code :
 - stockage de `SecretBundle` par utilisateur, `app` et `environment` ;
 - route de sante backend.
 
+### Générateur de PIN numérique
+
+Le générateur partagé par les formulaires de création et de modification propose un mode **PIN numérique**, distinct et sans effet sur le mode **Mot de passe**. Le PIN comporte de 4 à 32 chiffres (8 par défaut). Web Crypto fournit des octets aléatoires : seuls ceux de 0 à 249 sont acceptés pour obtenir dix chiffres équiprobables sans biais. Si la source sûre est indisponible, aucun PIN n'est produit. Le résultat reste une chaîne, y compris lorsqu'il commence par zéro.
+
+Générer, régénérer et copier n'effectuent aucune requête réseau, aucune écriture dans le coffre et aucune journalisation du PIN. Le presse-papiers est utilisé sur action explicite. Aucun changement d'API, de schéma ou d'entrées existantes. L'utilisateur peut choisir d'enregistrer le champ via le flux de chiffrement existant.
+
 ## 3. Fonctionnalites visibles mais non pleinement integrees
 
 Elements presents dans le depot ou la documentation annexe :
